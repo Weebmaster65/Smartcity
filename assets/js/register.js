@@ -12,8 +12,8 @@ const successBox = document.getElementById('registerSuccess')
 form?.addEventListener('submit', async (e) => {
     e.preventDefault() 
     hideAlert('registerAlert')
-    //successBox?.classList.add('d-none')
-    //successBox?.textContent = ''
+    successBox?.classList.add('d-none')
+    successBox?.textContent = ''
 
     const name = nameInput.value.trim()
     const email = emailInput.value.trim()
@@ -47,8 +47,8 @@ form?.addEventListener('submit', async (e) => {
         
         await registerUser({ name, email, password, favoriteCity })
 
-        //successBox.textContent = 'Cuenta creada correctamente'
-        //successBox.classList.remove('d-none')
+        successBox.textContent = 'Cuenta creada correctamente'
+        successBox.classList.remove('d-none')
 
         setTimeout(() => {
             window.location.href = './../../login.html' 
