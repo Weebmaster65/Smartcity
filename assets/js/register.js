@@ -13,7 +13,7 @@ form?.addEventListener('submit', async (e) => {
     e.preventDefault() 
     hideAlert('registerAlert')
     successBox?.classList.add('d-none')
-    successBox?.textContent = ''
+    //successBox?.textContent = ''
 
     const name = nameInput.value.trim()
     const email = emailInput.value.trim()

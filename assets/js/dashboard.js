@@ -1,4 +1,4 @@
-import { observeAuth,getCurrentUserProfile,logoutUser } from "./auth.js"
+import { observeAuth,getCurrentUserProfile,logoutUser, hideAlert,updateCurrentUserProfile } from "./auth.js"
 import { getCityWeather, formatWeatherUpdateTime } from "./weather.js"
 
 const userName=document.getElementById('userName')
@@ -23,6 +23,23 @@ const weatherCoords = document.getElementById('weatherCoords')
 const weatherUpdateAt = document.getElementById('weatherUpdateAt')
 const weatherIcon = document.getElementById('weatherIcon')
 
+//constantes para el perfil
+const editProfileForm=document.getElementById('editProfileForm')
+const editName=document.getElementById('editName')
+const editCity=document.getElementById('editCity')
+const editEmail=document.getElementById('editEmail')
+const editProfileBtn=document.getElementById('editProfileBtn')
+
+const editProfileModalElement = document.getElementById('editProfileModal')
+const editProfileModal = editProfileModalElement ? bootstrap.modal.getOrCreateInstance(editProfileModalElement):null
+
+// ((variables de usuario))
+let currentFavoriteCity=''
+
+let currentUser=null
+let currentProfile=null
+
+let userLogged
 //Funciones de Clima
 let currentFavoriteCity=''
 
@@ -78,6 +95,37 @@ const{location, current, weatherInfo} = weatherData
 }
 
 
+const renderProfile=(user,profile)=> {
+    const resolvedName=profile?.name || user.email?.split('@')[0], Usuario
+    const resolvedEmail= profile?.email || '_'
+    const resolvedCity = profile?.favoriteCity?.trim() ||''
+
+
+userName.textContent = resolvedName
+navUserName.textContent = resolvedName
+userEmail.rextContent = resolvedCity || 'no definida'
+editCity.cityValue = resolvedCity
+
+currentFavoriteCity = resolvedCity
+}
+
+const reloadPRofileAndWeather = async ()=> {
+    if (!currentUser){
+        return
+ 
+    }
+    const profile = await getCurrentUserProfile (currentUser.uid)
+        currentProfile = profileRender(currentUser,profile)
+
+
+
+
+}
+
+
+
+
+
 const loadWeather= async (city) => {
     if (!city){
         hideWeatherContent()
@@ -106,17 +154,10 @@ observeAuth(async (user) => {
     }
     
     try {
-     const profile = await getCurrentUserProfile(user.uid)
-     const resolvedName = profile?.name || user.email?.split('@')[0] || 'Usuario'
-     const resolvedEmail = profile?.email || '--'
-     const resolvedCity = profile?.favoriteCity?.trim() || user.email ||'No añadida'
-
-    userName.textContent = resolvedName
-    navUserName.textContent = resolvedName
-    userEmail.textContent = resolvedEmail
-    favoriteCity.textContent = resolvedCity
-
-    currentFavoriteCity=resolvedCity
+        currentProfile=profile
+        const profile =await getCurrentUserProfile(user.uid)
+        currentProfile=profileRender(user,profiilil)
+        render
 
     await loadWeather(currentFavoriteCity)
 
@@ -133,3 +174,36 @@ logoutBtn?.addEventListener('click',async()=>{
 refreshWeatherBtn?.addEventListener('click', async()=>{
     await loadWeather(currentFavoriteCity)
 })
+
+
+editProfileForm?.addEventListener('submit',async(event)
+=>{
+    event.preventDefault
+
+})
+hideAlert('profileAlert')
+hideAlert('profileAlertSuccess')
+
+const name = editName.value.trim()
+const name = editCity.value.trim()
+
+
+if(!name){
+    showAlert('profileALERT', 'nombre oblid'
+
+    )
+
+    if (!city){
+        showAlert('profileAlert', 'la ciudad es oblig')
+    }
+    try {
+        
+    } catch (error) {
+        showAlert('profileAlert',error.message)
+    }finally{
+        (setButtonLoafing)
+        savePRofileBtn
+        false,
+        '<i class="bi bi-check-circle m-2 "</i>Guardar cambios'
+    }
+}
